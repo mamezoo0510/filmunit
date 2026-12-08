@@ -1,0 +1,19 @@
+title: Film Unit
+lang: ja
+markdown: kramdown
+
+collections:
+  jobs:
+    output: true
+    permalink: /jobs/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: jobs
+    values:
+      layout: job
+
+exclude:
+  - 書き方ルール.md
+  - README.md

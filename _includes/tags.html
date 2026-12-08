@@ -1,0 +1,4 @@
+<ul class="tags">
+  {%- if include.job.status == "締切" -%}<li class="shut">締切</li>{%- else -%}<li class="open">募集中</li>{%- endif -%}
+  {%- for t in include.job.tags -%}<li>{{ t }}</li>{%- endfor -%}
+</ul>

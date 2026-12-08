@@ -1,0 +1,7 @@
+{%- if include.job.status == "締切" -%}
+<span class="btn off">この募集は締め切りました</span>
+{%- elsif include.job.form and include.job.form != "" -%}
+<a class="btn" href="{{ include.job.form }}" target="_blank" rel="noopener">応募フォームを開く →</a>
+{%- else -%}
+<span class="btn off">応募フォーム（準備中）</span>
+{%- endif -%}

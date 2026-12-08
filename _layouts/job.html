@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign home = site.pages | where: "name", "index.md" | first -%}
+<section class="band"><div class="wrap">
+  <a class="back" href="{{ '/#casting' | relative_url }}">← 募集一覧へ</a>
+  <div class="dhead">
+    <div class="dno">{{ page.number }}</div>
+    <div><h1>{{ page.title }}</h1>{% include tags.html job=page %}</div>
+  </div>
+  <div class="dbody">
+    <div class="text prose">
+      <p>{{ page.summary }}</p>
+      {{ content }}
+      {% include details.html job=page %}
+    </div>
+    <div>
+      <div class="contact">
+        <h3>この募集に応募する</h3>
+        <div class="formbox">{% include form-button.html job=page %}</div>
+        {%- unless page.status == "締切" -%}
+        <p class="or">メールで応募する場合</p>
+        <p style="margin:0 0 4px;color:#d8dade">件名に「{{ page.number }} {{ page.title }}」と書いて、お名前・年齢・お住まいの地域・簡単な自己紹介をお送りください。</p>
+        <span class="mail">{{ home.email }}</span>
+        {%- endunless -%}
+      </div>
+      <p style="margin-top:20px;font-size:15px"><a href="{{ '/#about' | relative_url }}">Film Unitについて</a> ・ <a href="{{ '/#casting' | relative_url }}">ほかの募集を見る</a></p>
+    </div>
+  </div>
+</div></section>

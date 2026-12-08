@@ -1,0 +1,54 @@
+{%- assign home = site.pages | where: "name", "index.md" | first -%}
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% if page.title and page.layout == "job" %}{{ page.title }} | {% endif %}Film Unit</title>
+<meta name="description" content="{{ page.summary | default: home.lead | strip_html | strip_newlines | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<nav>
+  <a class="mark" href="{{ '/' | relative_url }}">Film Unit</a>
+  <ul><li><a href="{{ '/#about' | relative_url }}">About</a></li><li><a href="{{ '/#casting' | relative_url }}">募集</a></li><li><a href="{{ '/#apply' | relative_url }}">応募</a></li></ul>
+</nav>
+
+<div class="strip" aria-hidden="true"><div class="track" id="track">
+{%- assign skies = "#9cc3ef,#e9eef5|#f2b58a,#f6e3cf|#3a5b8f,#a9bfdc|#cfd9e4,#f4f6f8|#5c79b5,#e6c2a8|#b7d3ea,#ffffff|#28385e,#6e86b3|#e6a98d,#a7b8d6" | split: "|" -%}
+{%- for r in (1..4) -%}
+  {%- for s in skies -%}{%- assign c = s | split: "," -%}<div class="fr"><div style="background:linear-gradient({{ c[0] }},{{ c[1] }} 64%,#1b1d22 64%)"></div></div>{%- endfor -%}
+{%- endfor -%}
+</div></div>
+{%- assign pics = "" | split: "" -%}
+{%- for f in site.static_files -%}
+  {%- if f.path contains "/photos/" -%}
+    {%- assign ext = f.extname | downcase -%}
+    {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" -%}{%- assign pics = pics | push: f.path -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor %}
+<script>
+{
+  // photos フォルダの写真から、開くたびにランダムで選んで流す
+  const pics={{ pics | jsonify }},base={{ site.baseurl | default: "" | jsonify }};
+  const show={{ home.photo_count | default: 8 }},min={{ home.photo_min | default: 3 }};
+  if(pics.length>=min){
+    for(let i=pics.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[pics[i],pics[k]]=[pics[k],pics[i]]}
+    const pick=pics.slice(0,show);
+    const one=pick.map(p=>'<div class="fr"><img src="'+encodeURI(base+p)+'" alt=""></div>');
+    let set=[];while(set.length<10)set=set.concat(one);
+    document.getElementById('track').innerHTML=set.join('')+set.join('');
+  }
+}
+</script>
+
+{{ content }}
+
+<footer class="band" style="padding-block:28px">
+  <a class="mark" href="{{ '/' | relative_url }}">Film Unit</a>
+  <span>© {{ 'now' | date: '%Y' }} Film Unit</span>
+</footer>
+</body>
+</html>

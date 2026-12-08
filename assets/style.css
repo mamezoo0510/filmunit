@@ -1,0 +1,87 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#121316,#eceae6);--mute:light-dark(#5d6068,#a4a7ad);--line:light-dark(#e3e4e7,#2a2c31);--film:light-dark(#141518,#000000);--sky:light-dark(#2b59c3,#7fa6ff);--soft:light-dark(#f1f4fb,#161a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mark{font:900 20px/1 Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute)}
+nav ul a:hover{color:var(--ink)}
+.strip{position:relative;height:clamp(170px,26vw,300px);background:#121316;overflow:hidden;--b:clamp(18px,3.2vw,36px)}
+.track{display:flex;height:100%;width:max-content;animation:roll 70s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.fr{flex:none;height:100%;padding:var(--b) 5px;background:repeating-linear-gradient(90deg,transparent 0 5px,#efebe2 5px 15px,transparent 15px 22px) 0 calc(var(--b)*.27)/100% calc(var(--b)*.46) no-repeat,repeating-linear-gradient(90deg,transparent 0 5px,#efebe2 5px 15px,transparent 15px 22px) 0 calc(100% - var(--b)*.27)/100% calc(var(--b)*.46) no-repeat}
+.fr>*{display:block;height:100%;aspect-ratio:3/2;border-radius:3px;object-fit:cover}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+h1{font:900 clamp(56px,10vw,128px)/.92 Archivo,sans-serif;letter-spacing:-.04em;margin:0}
+.lead{font-size:17px;margin:0 0 6px}
+.lead small{display:block;color:var(--mute);font-size:14px;margin-top:12px}
+h2{font:700 clamp(28px,3.4vw,40px)/1.2 "Zen Kaku Gothic New",sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 32px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin:28px 0 0;border-top:1px solid var(--line)}
+.facts div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:0;font-weight:500}
+.jobs-band{background:var(--soft)}
+.jobs{display:grid;gap:16px}
+.job{background:var(--bg);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:120px minmax(0,1fr);overflow:hidden}
+.job .no{background:var(--film);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:16px;font:900 28px/1 Archivo,sans-serif;position:relative}
+.job .no span{font:500 13px/1.4 "Zen Kaku Gothic New",sans-serif;color:#c9ccd3}
+.job .no.closed{background:#8a8d94}
+.job .body{padding:20px 24px}
+.job h3{font-size:21px;line-height:1.4;margin:0 0 4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;padding:0;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.tags li.open{border-color:var(--sky);color:var(--sky);font-weight:700}
+.job p{margin:0 0 12px}
+.spec{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;margin:0;font-size:15px}
+.spec dt{color:var(--mute)}
+.spec dd{margin:0}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--sky);font-weight:500;font-size:15px}
+.apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font:900 24px/1.2 Archivo,sans-serif;color:var(--sky)}
+.contact{background:var(--film);color:#f2f2f2;border-radius:6px;padding:clamp(22px,3vw,36px)}
+.contact h3{margin:0 0 8px;font-size:20px}
+.mail{display:inline-block;font:700 clamp(17px,2.2vw,22px)/1.4 Archivo,sans-serif;color:#fff;overflow-wrap:anywhere;margin:6px 0 16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--sky);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{filter:brightness(1.1)}
+.formbox{margin:4px 0 20px;padding-bottom:20px;border-bottom:1px solid #2e3036}
+.formbox .btn{min-height:48px;padding:0 24px}
+.btn.off{background:#3a3d44;color:#c9ccd3;pointer-events:none}
+.or{font-size:14px;color:#b9bcc3;margin:0 0 2px}
+.jobform{margin-top:16px}
+.jobform .btn.off{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.contact p{color:#b9bcc3;font-size:14px;margin:12px 0 0}
+#copied{font-size:14px;color:#a9c3ff;margin-left:10px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer .mark{color:var(--ink)}
+.job h3 a{text-decoration:none}
+.job h3 a:hover{color:var(--sky)}
+.more{display:inline-block;margin-top:14px;color:var(--sky);font-weight:700;font-size:15px;text-decoration:none}
+.more:hover{text-decoration:underline}
+.back{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:24px}
+.back:hover{color:var(--ink)}
+.dhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.dno{font:900 clamp(64px,9vw,112px)/.85 Archivo,sans-serif;letter-spacing:-.04em;color:var(--sky)}
+.dhead h1{font:700 clamp(30px,4.2vw,48px)/1.2 "Zen Kaku Gothic New",sans-serif;letter-spacing:-.01em}
+.dbody{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-top:32px}
+.dbody .text p{font-size:17px;margin:0 0 16px}
+.dbody .spec{font-size:16px;gap:10px 22px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px}
+.urlrow{font-size:13px;color:#b9bcc3;margin-top:16px;overflow-wrap:anywhere}
+@media(max-width:760px){.dbody{grid-template-columns:minmax(0,1fr)}.dhead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero,.about,.apply{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.job .no{flex-direction:row;align-items:center;font-size:22px;padding:12px 16px}}
+@media(max-width:480px){nav ul{gap:14px;font-size:14px}.job .body{padding:18px 16px}}
+.job.closed .no{background:#8a8d94}
+.tags li.shut{border-color:var(--mute);color:var(--mute);font-weight:700}
+.prose p{margin:0 0 16px}
+.prose ul{padding-left:1.2em;margin:0 0 16px}
+.empty{color:var(--mute);padding:24px;border:1px dashed var(--line);border-radius:6px;background:var(--bg)}

@@ -1,0 +1,70 @@
+---
+layout: default
+---
+<section class="band"><div class="wrap hero">
+  <h1>Film<br>Unit</h1>
+  <p class="lead">{{ page.lead }}{% if page.note %}<small>{{ page.note }}</small>{% endif %}</p>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div><h2>About</h2><p class="sub">Film Unitについて</p></div>
+  <div class="prose">
+    {{ content }}
+    {%- if page.facts -%}
+    <dl class="facts">
+      {%- for f in page.facts -%}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{%- endfor -%}
+    </dl>
+    {%- endif -%}
+  </div>
+</div></section>
+
+<section class="band jobs-band" id="casting"><div class="wrap">
+  <h2>募集一覧</h2>
+  <p class="sub">気になる募集があれば、各募集ページの応募フォームからお申し込みください。</p>
+  {%- assign open = site.jobs | where_exp: "j", "j.status != '締切'" | where_exp: "j", "j.hidden != true" -%}
+  {%- assign shut = site.jobs | where: "status", "締切" | where_exp: "j", "j.hidden != true" -%}
+  {%- assign list = open | concat: shut -%}
+  <div class="jobs">
+  {%- for j in list -%}
+    <article class="job{% if j.status == '締切' %} closed{% endif %}">
+      <div class="no">{{ j.number }}<span>{% if j.status == "締切" %}締切{% else %}募集中{% endif %}</span></div>
+      <div class="body">
+        <h3><a href="{{ j.url | relative_url }}">{{ j.title }}</a></h3>
+        {% include tags.html job=j %}
+        <p>{{ j.summary }}</p>
+        {% include details.html job=j %}
+        <a class="more" href="{{ j.url | relative_url }}">募集ページを見る →</a>
+        <div class="jobform">{% include form-button.html job=j %}</div>
+      </div>
+    </article>
+  {%- else -%}
+    <p class="empty">現在、募集はありません。</p>
+  {%- endfor -%}
+  </div>
+</div></section>
+
+<section class="band" id="apply"><div class="wrap apply">
+  <div>
+    <h2>応募方法</h2>
+    <p class="sub">経験の有無は問いません。まずはお気軽にご連絡ください。</p>
+    <ol class="steps">
+      <li><div><b>メールまたはフォームで応募</b><br>各募集ページの応募フォームからお申し込みいただけます。募集を絞らずに応募・相談したい方は、メールの件名に募集名または「応募希望」と書き、お名前・年齢・お住まいの地域・簡単な自己紹介をお送りください。写真があれば添付してください。</div></li>
+      <li><div><b>ご返信</b><br>内容を確認し、1週間以内にご連絡します。</div></li>
+      <li><div><b>顔合わせ</b><br>オンラインまたは対面で、作品と撮影の内容をご説明します。</div></li>
+      <li><div><b>撮影</b><br>日程を相談して決定します。</div></li>
+    </ol>
+  </div>
+  <div>
+    <div class="contact">
+      <h3>お問い合わせ・応募先</h3>
+      <span class="mail" id="mail">{{ page.email }}</span><br>
+      <button class="btn" id="copy" type="button">アドレスをコピー</button><span id="copied" hidden>コピーしました</span>
+      <script>
+      {
+        const b=document.getElementById('copy'),ok=document.getElementById('copied');
+        b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('mail').textContent.trim());ok.textContent='コピーしました'}catch(e){ok.textContent='コピーできませんでした'}ok.hidden=false;setTimeout(()=>ok.hidden=true,2000)});
+      }
+      </script>
+    </div>
+  </div>
+</div></section>
