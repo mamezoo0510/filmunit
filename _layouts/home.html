@@ -3,7 +3,13 @@ layout: default
 ---
 <section class="band"><div class="wrap hero">
   <h1>Film<br>Unit</h1>
-  <p class="lead">{{ page.lead }}{% if page.note %}<small>{{ page.note }}</small>{% endif %}</p>
+  {%- assign open_count = site.jobs | where_exp: "j", "j.status != '締切'" | where_exp: "j", "j.hidden != true" | size -%}
+  <div class="herotext">
+    <p class="lead">{{ page.lead }}</p>
+    {%- if open_count > 0 %}
+    <a class="cta" href="#casting"><span class="n">{{ open_count }}件</span>出演者・スタッフを募集中<span class="arr">→</span></a>
+    {%- endif %}
+  </div>
 </div></section>
 
 <section class="band" id="about"><div class="wrap about">
@@ -12,7 +18,7 @@ layout: default
     {{ content }}
     {%- if page.facts -%}
     <dl class="facts">
-      {%- for f in page.facts -%}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{%- endfor -%}
+      {%- for f in page.facts -%}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{%- endfor -%}
     </dl>
     {%- endif -%}
   </div>
@@ -21,13 +27,14 @@ layout: default
 <section class="band jobs-band" id="casting"><div class="wrap">
   <h2>募集一覧</h2>
   <p class="sub">気になる募集があれば、各募集ページの応募フォームからお申し込みください。</p>
-  {%- assign open = site.jobs | where_exp: "j", "j.status != '締切'" | where_exp: "j", "j.hidden != true" -%}
-  {%- assign shut = site.jobs | where: "status", "締切" | where_exp: "j", "j.hidden != true" -%}
+  {%- assign sorted = site.jobs | sort: "number" -%}
+  {%- assign open = sorted | where_exp: "j", "j.status != '締切'" | where_exp: "j", "j.hidden != true" -%}
+  {%- assign shut = sorted | where: "status", "締切" | where_exp: "j", "j.hidden != true" -%}
   {%- assign list = open | concat: shut -%}
   <div class="jobs">
   {%- for j in list -%}
     <article class="job{% if j.status == '締切' %} closed{% endif %}">
-      <div class="no">{{ j.number }}<span>{% if j.status == "締切" %}締切{% else %}募集中{% endif %}</span></div>
+      <div class="no">{{ j.number | prepend: "0" | slice: -2, 2 }}<span>{% if j.status == "締切" %}締切{% else %}募集中{% endif %}</span></div>
       <div class="body">
         <h3><a href="{{ j.url | relative_url }}">{{ j.title }}</a></h3>
         {% include tags.html job=j %}

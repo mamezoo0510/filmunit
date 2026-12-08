@@ -85,3 +85,13 @@ footer .mark{color:var(--ink)}
 .prose p{margin:0 0 16px}
 .prose ul{padding-left:1.2em;margin:0 0 16px}
 .empty{color:var(--mute);padding:24px;border:1px dashed var(--line);border-radius:6px;background:var(--bg)}
+.lead{max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:24px;min-height:52px;padding:0 22px 0 10px;border-radius:99px;background:var(--sky);color:#fff;text-decoration:none;font-weight:700;font-size:16px;transition:transform .15s}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.cta .n{background:#fff;color:#2b59c3;border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.cta .arr{transition:transform .15s}
+.cta:hover .arr{transform:translateX(3px)}
+section:has(>.hero){padding-bottom:clamp(32px,5vw,64px)}
+.about{padding-top:clamp(24px,3vw,40px)}
+.about .sub{margin-bottom:0}
+.about>div>p:first-child{margin-top:0}

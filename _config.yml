@@ -9,11 +9,16 @@ collections:
 
 defaults:
   - scope:
+      path: "index.md"
+    values:
+      layout: home
+  - scope:
       path: ""
       type: jobs
     values:
       layout: job
 
 exclude:
-  - 書き方ルール.md
+  - .pages.yml
+  - HOW-TO-WRITE.md
   - README.md

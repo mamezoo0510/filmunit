@@ -1,5 +1,5 @@
 {%- if include.job.details -%}
 <dl class="spec">
-  {%- for d in include.job.details -%}<dt>{{ d[0] }}</dt><dd>{{ d[1] }}</dd>{%- endfor -%}
+  {%- for d in include.job.details -%}<dt>{{ d.label }}</dt><dd>{{ d.value }}</dd>{%- endfor -%}
 </dl>
 {%- endif -%}
